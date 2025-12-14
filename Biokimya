@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Oyunu</title>
+<style>
+body{font-family:Arial;padding:20px;background:#f4f4f4}
+.box{background:#fff;padding:20px;border-radius:10px}
+button{padding:10px;margin:5px;width:100%}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2 id="sual"></h2>
+<div id="variantlar"></div>
+<p id="bal"></p>
+</div>
+
+<script>
+let suallar=[
+ {s:"Azərbaycanın paytaxtı hansıdır?",v:["Gəncə","Bakı","Sumqayıt"],d:1},
+ {s:"2+2 neçədir?",v:["3","4","5"],d:1}
+];
+
+let i=0, xal=0;
+
+function goster(){
+ document.getElementById("sual").innerText=suallar[i].s;
+ let v="";
+ suallar[i].v.forEach((x,j)=>{
+  v+=`<button onclick="yoxla(${j})">${x}</button>`;
+ });
+ document.getElementById("variantlar").innerHTML=v;
+}
+
+function yoxla(secim){
+ if(secim===suallar[i].d) xal++;
+ i++;
+ if(i<suallar.length) goster();
+ else{
+  document.querySelector(".box").innerHTML=
+  `<h2>Oyun bitdi</h2><p>Bal: ${xal}/${suallar.length}</p>`;
+ }
+}
+
+goster();
+</script>
+
+</body>
+</html>
